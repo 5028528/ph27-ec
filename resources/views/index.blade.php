@@ -1,18 +1,15 @@
 @extends('layouts.base')
 
-
-@section('title', '商品一覧')
+@section('title', '注文履歴')
 
 @section('content')
-    <h2>商品一覧</h2>
-    @foreach ($products as $product)
-        <ul>
-            <li>
-                <a href="/products/{{ $product->id }}">
-                    {{ $product['name'] }}
-                    <img src="{{ asset($product->image) }}" width="200">
-                </a>
-            </li>
-        </ul>
-    @endforeach
+    <h1>注文履歴</h1>
+    <table>
+        @foreach ($orders as $order)
+            <tr>
+                <td>{{ $order->id }}</td>
+                <td>{{ $order->total_price }}円</td>
+            </tr>
+        @endforeach
+    </table>
 @endsection
